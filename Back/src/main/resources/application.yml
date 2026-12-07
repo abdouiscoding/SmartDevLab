@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: smartdevlab
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartdevlab}
+    username: ${DB_USER:smartdevlab}
+    password: ${DB_PASSWORD:smartdevlab}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update          # creates / updates the tables. Use Flyway migrations in production.
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
+
+smartdevlab:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-to-something-long-and-random}
+    expiration-hours: 12
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+  quota:
+    default-hours: 20           # hours given to a newly registered student
+    penalty-hours: 2            # hours removed when equipment is not returned on time
+    max-computing-hours: 24     # longest GPU / IoT cluster booking
+    max-loan-hours: 72          # longest VR headset / IoT kit loan
+  monitoring:
+    overheat-celsius: 85        # above this temperature the node counts as overheating
+    overheat-grace-minutes: 5   # ...and the session is interrupted after this long
+  scheduler:
+    delay-ms: 30000             # how often deployments, expiries and overdue checks run
